@@ -61,12 +61,12 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "EJFFABLS is a peer-reviewed, open access journal publishing innovative research in food, fashion and allied bio-life sciences.",
+          "EJFFABLS is a peer-reviewed, open access journal publishing innovative research in food science, fashion and allied bio-life sciences.",
       },
       { property: "og:title", content: "EJFFABLS — European Journal of Food, Fashion and Allied Bio-Life Sciences" },
       {
         property: "og:description",
-        content: "Peer-reviewed, open access quarterly journal in food, fashion and allied bio-life sciences.",
+        content: "Peer-reviewed, open access quarterly journal in food, fashion and bio-life sciences.",
       },
     ],
     links: [{ rel: "canonical", href: "/" }],
@@ -92,10 +92,10 @@ const QUICK_LINKS = [
 ] as const;
 
 const FEATURES = [
-  { icon: Globe2, title: "European Research Platform", body: "Bridging European innovation with global research" },
   { icon: Unlock, title: "Open Access", body: "Freely available for reading and download" },
-  { icon: Zap, title: "Fast Publication", body: "Rapid peer review and expedited publication process" },
-  { icon: Users, title: "Double Blind Peer Review", body: "All submissions are reviewed anonymously" },
+  { icon: Users, title: "Double Blind Review", body: "All submissions are reviewed anonymously" },
+  { icon: CalendarDays, title: "Quarterly Publication", body: "4 Issues per year (Mar, Jun, Sep, Dec)" },
+  { icon: Globe, title: "Global Readership", body: "Reach scholars and researchers worldwide" },
 ] as const;
 
 const WHY_POINTS = [
@@ -116,93 +116,165 @@ function Home() {
 
   return (
     <SiteLayout>
-      {/* Breadcrumb */}
-      <div className="border-b border-border/60 bg-brand-muted/30">
-        <div className="container-page flex items-center gap-2 py-3 text-sm">
-          <Link to="/" className="text-brand hover:underline">Home</Link>
-          <ChevronRight className="h-3.5 w-3.5 text-muted-foreground" />
-          <span className="text-muted-foreground truncate">{JOURNAL.name}</span>
+      {/* Exact Hero Section from Image */}
+      <section className="relative w-full h-[600px] overflow-hidden bg-[#4c1d95]">
+        {/* Full Background Image */}
+        <div className="absolute inset-0 z-0">
+          <img 
+            src="/images/ejffabls_hero_bg.jpg" 
+            alt="Global Research" 
+            className="w-full h-full object-cover object-center"
+          />
+        </div>
+
+        {/* Right Edge Call for Papers Tab */}
+        <Link to="/conferences/call-for-papers" className="absolute right-0 top-[20%] z-30 bg-[#e11d48] text-white py-4 px-2 rounded-l-md font-bold text-sm tracking-widest writing-mode-vertical hover:bg-[#be123c] transition-colors shadow-lg" style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}>
+          CALL FOR PAPERS
+        </Link>
+
+        {/* Left Dark Blue Overlay Box */}
+        <div className="relative z-10 container-page h-full flex items-center">
+          <div className="w-full max-w-[500px] bg-[#4c1d95]/95 backdrop-blur-sm p-8 md:p-10 rounded-tr-[40px] rounded-br-[10px] rounded-tl-[10px] rounded-bl-[10px] shadow-2xl relative overflow-hidden">
+            
+            {/* Green top-left corner accent to mimic image's swoosh from header (optional, but requested exactness so we focus on the box content) */}
+            
+            {/* Small Gold Squares */}
+            <div className="flex gap-1.5 mb-6">
+              <div className="w-2 h-2 bg-[#f43f5e]"></div>
+              <div className="w-2 h-2 bg-[#f43f5e]"></div>
+              <div className="w-2 h-2 bg-[#f43f5e]"></div>
+              <div className="w-2 h-2 bg-[#f43f5e]"></div>
+            </div>
+            
+            <h1 className="font-serif text-4xl md:text-[42px] font-bold leading-[1.1] text-white mb-4">
+              Food, <br />
+              <span className="text-[#f43f5e]">Fashion, Bio-Life</span> <br />
+              and Allied Sciences
+            </h1>
+            
+            <p className="text-white/90 text-[15px] leading-relaxed mb-8 max-w-sm">
+              Exploring the intersections of biological life, nutrition, and lifestyle.
+            </p>
+            
+            <div className="flex flex-wrap gap-4 mb-10">
+              <Link
+                to="/current-issue"
+                className="bg-[#f43f5e] hover:bg-[#c2984b] text-[#4c1d95] font-medium text-sm px-6 py-2.5 rounded-sm transition-colors"
+              >
+                Explore Research
+              </Link>
+              <Link
+                to="/submit"
+                className="bg-transparent border border-[#f43f5e] text-[#f43f5e] hover:bg-[#f43f5e]/10 font-medium text-sm px-6 py-2.5 rounded-sm transition-colors"
+              >
+                Submit Manuscript
+              </Link>
+            </div>
+
+            {/* Icons List */}
+            <div className="space-y-4">
+              <div className="flex items-center gap-4">
+                <div className="w-6 flex justify-center"><Stamp className="h-5 w-5 text-[#f43f5e]" /></div>
+                <span className="text-white font-medium text-sm tracking-wider uppercase w-24">FOOD</span>
+                <div className="flex-1 flex items-center">
+                  <div className="h-[1px] bg-white/20 flex-1"></div>
+                  <div className="w-1.5 h-1.5 rounded-full bg-[#f43f5e]"></div>
+                </div>
+              </div>
+              <div className="flex items-center gap-4">
+                <div className="w-6 flex justify-center"><LineChart className="h-5 w-5 text-[#f43f5e]" /></div>
+                <span className="text-white font-medium text-sm tracking-wider uppercase w-24">FASHION</span>
+                <div className="flex-1 flex items-center">
+                  <div className="h-[1px] bg-white/20 flex-1"></div>
+                  <div className="w-1.5 h-1.5 rounded-full bg-[#f43f5e]"></div>
+                </div>
+              </div>
+              <div className="flex items-center gap-4">
+                <div className="w-6 flex justify-center"><Zap className="h-5 w-5 text-[#f43f5e]" /></div>
+                <span className="text-white font-medium text-sm tracking-wider uppercase w-24">BIO-LIFE</span>
+                <div className="flex-1 flex items-center">
+                  <div className="h-[1px] bg-white/20 flex-1"></div>
+                  <div className="w-1.5 h-1.5 rounded-full bg-[#f43f5e]"></div>
+                </div>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+      </section>
+
+      {/* Research Network Strip */}
+      <div className="relative bg-[#f5f3ff] py-6 border-b-4 border-[#f43f5e]">
+        {/* Overlapping Badge */}
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white border border-[#f43f5e] px-6 py-1.5 rounded-full shadow-sm z-20">
+          <span className="text-[#f43f5e] font-serif font-bold text-sm tracking-widest uppercase">
+            RESEARCH NETWORK
+          </span>
+        </div>
+
+        <div className="container-page relative z-10 flex flex-wrap items-center justify-between px-4 lg:px-12 pt-4">
+          
+          <div className="flex items-center gap-3">
+            <div className="w-12 h-12 rounded-full border-2 border-[#f43f5e] flex items-center justify-center bg-[#f43f5e]">
+              <Globe2 className="h-5 w-5 text-white" />
+            </div>
+            <span className="font-serif font-bold text-[#4c1d95] tracking-wide">FOOD SCIENCE</span>
+          </div>
+
+          <div className="hidden md:block flex-1 mx-4">
+            <div className="flex items-center justify-center w-full">
+              <div className="w-2 h-2 rounded-full bg-[#f43f5e] opacity-50"></div>
+              <div className="h-[1px] w-full bg-[#f43f5e] opacity-30"></div>
+              <div className="w-2 h-2 rounded-full bg-[#f43f5e] opacity-50"></div>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <div className="w-12 h-12 rounded-full border-2 border-[#f43f5e] flex items-center justify-center bg-[#f43f5e]">
+              <LineChart className="h-5 w-5 text-white" />
+            </div>
+            <span className="font-serif font-bold text-[#4c1d95] tracking-wide">FASHION</span>
+          </div>
+
+          <div className="hidden md:block flex-1 mx-4">
+            <div className="flex items-center justify-center w-full">
+              <div className="w-2 h-2 rounded-full bg-[#f43f5e] opacity-50"></div>
+              <div className="h-[1px] w-full bg-[#f43f5e] opacity-30"></div>
+              <div className="w-2 h-2 rounded-full bg-[#f43f5e] opacity-50"></div>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <div className="w-12 h-12 rounded-full border-2 border-[#f43f5e] flex items-center justify-center bg-[#f43f5e]">
+              <Users className="h-5 w-5 text-white" />
+            </div>
+            <span className="font-serif font-bold text-[#4c1d95] tracking-wide">BIO-LIFE</span>
+          </div>
+
+          <div className="hidden md:block flex-1 mx-4">
+            <div className="flex items-center justify-center w-full">
+              <div className="w-2 h-2 rounded-full bg-[#f43f5e] opacity-50"></div>
+              <div className="h-[1px] w-full bg-[#f43f5e] opacity-30"></div>
+              <div className="w-2 h-2 rounded-full bg-[#f43f5e] opacity-50"></div>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <div className="w-12 h-12 rounded-full border-2 border-[#f43f5e] flex items-center justify-center bg-[#f43f5e]">
+              <Globe2 className="h-5 w-5 text-white" />
+            </div>
+            <span className="font-serif font-bold text-[#4c1d95] tracking-wide">SUSTAINABILITY</span>
+          </div>
+
         </div>
       </div>
 
-      {/* Main grid: content + sidebar */}
+      {/* Existing content layout wrappers */}
       <section className="container-page py-8 lg:py-10">
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
-          {/* LEFT: hero + cover */}
-          <div>
-            <div className="grid gap-8 md:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] items-start">
-              {/* Copy */}
-              <div>
-                <h1 className="font-serif text-3xl md:text-4xl lg:text-[2.6rem] font-bold uppercase leading-[1.15] text-brand">
-                  European Journal of Food, Fashion and Allied Bio-Life Sciences
-                  <span className="block text-brand/90">(EJFFABLS)</span>
-                </h1>
-                <p className="mt-5 text-[15px] leading-relaxed text-muted-foreground max-w-xl">
-                  EJFFABLS is a peer-reviewed, open access journal committed to publishing
-                  innovative and influential research in food science, fashion technology,
-                  biotechnology, nutrition, health sciences and allied bio-life disciplines.
-                </p>
-                <div className="mt-6 flex flex-wrap gap-3">
-                  <Link
-                    to="/submit"
-                    className="inline-flex h-11 items-center gap-2 rounded-md bg-gold px-5 text-sm font-semibold text-white shadow-elev hover:brightness-105 transition"
-                    style={{ background: "var(--gold)" }}
-                  >
-                    <FileText className="h-4 w-4" /> Submit Manuscript
-                  </Link>
-                  <Link
-                    to="/current-issue"
-                    className="inline-flex h-11 items-center gap-2 rounded-md border-2 border-gold bg-background px-5 text-sm font-semibold text-brand hover:bg-gold/5 transition"
-                    style={{ borderColor: "var(--gold)" }}
-                  >
-                    <BookOpen className="h-4 w-4" /> View Current Issue
-                  </Link>
-                </div>
-              </div>
-
-              {/* Cover */}
-              <div className="mx-auto w-full max-w-[280px]">
-                <div className="relative aspect-[3/4] rounded-sm border border-border bg-[oklch(0.97_0.02_75)] shadow-elev overflow-hidden">
-                  {/* Bookmark ribbon */}
-                  <div className="absolute left-6 top-0 h-16 w-8" style={{ background: "var(--gold)" }}>
-                    <div className="absolute -bottom-2 left-0 h-0 w-0 border-l-[16px] border-r-[16px] border-t-[10px] border-l-transparent border-r-transparent" style={{ borderTopColor: "var(--gold)" }} />
-                  </div>
-                  <div className="absolute left-6 top-0 h-16 w-8 -translate-x-[10px] opacity-70" style={{ background: "var(--brand)" }}>
-                    <div className="absolute -bottom-2 left-0 h-0 w-0 border-l-[16px] border-r-[16px] border-t-[10px] border-l-transparent border-r-transparent" style={{ borderTopColor: "var(--brand)" }} />
-                  </div>
-                  <div className="flex h-full flex-col items-center justify-center px-6 text-center">
-                    <div className="font-serif text-3xl font-bold text-brand">EJFFABLS</div>
-                    <div className="mt-3 h-[2px] w-14" style={{ background: "var(--gold)" }} />
-                    <div className="mt-4 text-[11px] font-semibold uppercase tracking-wider text-brand/80 leading-snug">
-                      European Journal of Food, Fashion &amp; Allied Bio-Life Sciences
-                    </div>
-                  </div>
-                  {/* wave */}
-                  <svg className="absolute inset-x-0 bottom-0" viewBox="0 0 200 60" preserveAspectRatio="none">
-                    <path d="M0,40 Q50,10 100,35 T200,30 L200,60 L0,60 Z" fill="var(--brand)" opacity="0.08" />
-                    <path d="M0,45 Q50,20 100,45 T200,40 L200,60 L0,60 Z" fill="var(--gold)" opacity="0.15" />
-                  </svg>
-                </div>
-              </div>
-            </div>
-
-            {/* Feature strip */}
-            <div className="mt-8 rounded-lg border border-border bg-card shadow-sm">
-              <div className="grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-border">
-                {FEATURES.map(({ icon: Icon, title, body }) => (
-                  <div key={title} className="p-5 text-center">
-                    <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full" style={{ color: "var(--gold)" }}>
-                      <Icon className="h-8 w-8" strokeWidth={1.75} />
-                    </div>
-                    <div className="mt-2 font-semibold text-sm text-foreground">{title}</div>
-                    <div className="mt-1 text-xs text-muted-foreground leading-snug">{body}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
+          <div className="space-y-6">
             {/* 4-column info panels */}
-            <div className="mt-6 rounded-lg border border-border bg-card p-6 shadow-sm">
+            <div className="rounded-lg border border-border bg-card p-6 shadow-sm">
               <div className="grid gap-6 md:grid-cols-4">
                 {/* Call for papers */}
                 <InfoBlock title="CALL FOR PAPERS">
@@ -278,6 +350,76 @@ function Home() {
                 </InfoBlock>
               </div>
             </div>
+
+            {/* Bottom Widgets */}
+            <div className="rounded-lg border border-border bg-card p-6 shadow-sm">
+              <div className="grid gap-6 md:grid-cols-2">
+                {/* User login */}
+                <InfoBlock title="USER LOGIN">
+                  <form
+                    className="space-y-3 mt-1"
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      window.location.href = "/auth";
+                    }}
+                  >
+                    <div>
+                      <label className="text-xs font-medium text-foreground">Username</label>
+                      <input
+                        type="text"
+                        className="mt-1 w-full rounded border border-input bg-background px-2.5 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand/30"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-xs font-medium text-foreground">Password</label>
+                      <input
+                        type="password"
+                        className="mt-1 w-full rounded border border-input bg-background px-2.5 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand/30"
+                      />
+                    </div>
+                    <label className="flex items-center gap-2 text-xs text-muted-foreground">
+                      <input type="checkbox" className="h-3.5 w-3.5" /> Remember me
+                    </label>
+                    <button
+                      type="submit"
+                      className="w-full rounded px-3 py-2 text-sm font-semibold text-white shadow-sm hover:brightness-105 transition"
+                      style={{ background: "var(--gold)" }}
+                    >
+                      Login
+                    </button>
+                    <div className="flex justify-between text-xs">
+                      <Link to="/auth" className="underline" style={{ color: "var(--gold)" }}>Forgot Password?</Link>
+                      <Link to="/auth" search={{ mode: "up" }} className="underline" style={{ color: "var(--gold)" }}>Create Account</Link>
+                    </div>
+                  </form>
+                </InfoBlock>
+
+                {/* Indexing */}
+                <InfoBlock title="ABSTRACTING & INDEXING">
+                  <div className="grid grid-cols-2 gap-3 mt-1">
+                    {(indexing.length > 0
+                      ? indexing.slice(0, 6)
+                      : [
+                          { name: "Google Scholar", url: "/google-scholar" },
+                          { name: "Dimensions", url: "/indexing" },
+                          { name: "Crossref", url: "/crossref" },
+                          { name: "DOAJ(APPLIED FOR)", url: "/indexing" },
+                        ]
+                    ).map((i) => (
+                      <a
+                        key={i.name}
+                        href={i.url}
+                        target={i.url.startsWith("http") ? "_blank" : undefined}
+                        rel="noopener noreferrer"
+                        className="flex h-16 items-center justify-center rounded border border-border bg-background px-2 text-center text-xs font-semibold text-brand hover:border-brand transition"
+                      >
+                        {i.name}
+                      </a>
+                    ))}
+                  </div>
+                </InfoBlock>
+              </div>
+            </div>
           </div>
 
           {/* RIGHT SIDEBAR */}
@@ -298,71 +440,6 @@ function Home() {
                   </li>
                 ))}
               </ul>
-            </SidebarCard>
-
-            {/* User login */}
-            <SidebarCard title="USER LOGIN">
-              <form
-                className="space-y-3 p-4"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  window.location.href = "/auth";
-                }}
-              >
-                <div>
-                  <label className="text-xs font-medium text-foreground">Username</label>
-                  <input
-                    type="text"
-                    className="mt-1 w-full rounded border border-input bg-background px-2.5 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand/30"
-                  />
-                </div>
-                <div>
-                  <label className="text-xs font-medium text-foreground">Password</label>
-                  <input
-                    type="password"
-                    className="mt-1 w-full rounded border border-input bg-background px-2.5 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand/30"
-                  />
-                </div>
-                <label className="flex items-center gap-2 text-xs text-muted-foreground">
-                  <input type="checkbox" className="h-3.5 w-3.5" /> Remember me
-                </label>
-                <button
-                  type="submit"
-                  className="w-full rounded px-3 py-2 text-sm font-semibold text-white shadow-sm hover:brightness-105 transition"
-                  style={{ background: "var(--gold)" }}
-                >
-                  Login
-                </button>
-                <div className="flex justify-between text-xs">
-                  <Link to="/auth" className="underline" style={{ color: "var(--gold)" }}>Forgot Password?</Link>
-                  <Link to="/auth" search={{ mode: "up" }} className="underline" style={{ color: "var(--gold)" }}>Create Account</Link>
-                </div>
-              </form>
-            </SidebarCard>
-
-            {/* Indexing */}
-            <SidebarCard title="ABSTRACTING & INDEXING">
-              <div className="grid grid-cols-2 gap-3 p-4">
-                {(indexing.length > 0
-                  ? indexing.slice(0, 6)
-                  : [
-                      { name: "Google Scholar", url: "/google-scholar" },
-                      { name: "Dimensions", url: "/indexing" },
-                      { name: "Crossref", url: "/crossref" },
-                      { name: "DOAJ(APPLIED FOR)", url: "/indexing" },
-                    ]
-                ).map((i) => (
-                  <a
-                    key={i.name}
-                    href={i.url}
-                    target={i.url.startsWith("http") ? "_blank" : undefined}
-                    rel="noopener noreferrer"
-                    className="flex h-16 items-center justify-center rounded border border-border bg-background px-2 text-center text-xs font-semibold text-brand hover:border-brand transition"
-                  >
-                    {i.name}
-                  </a>
-                ))}
-              </div>
             </SidebarCard>
           </aside>
         </div>
@@ -399,8 +476,8 @@ function Home() {
               A decade of rigorous scholarship
             </h2>
             <p className="mx-auto mt-3 max-w-2xl text-sm md:text-[15px] text-white/75">
-              EJFFABLS has been advancing peer-reviewed research in food, fashion and bio-life
-              sciences with global visibility, ethical publishing and open access.
+              EJFFABLS has been advancing peer-reviewed research in commerce, management and allied
+              disciplines with global visibility, ethical publishing and open access.
             </p>
           </div>
 
@@ -519,7 +596,7 @@ function Home() {
                 Subject areas we publish
               </h2>
               <p className="mt-4 text-sm md:text-[15px] text-muted-foreground leading-relaxed">
-                EJFFABLS welcomes original manuscripts across food science, fashion technology, biotechnology, nutrition, health sciences and allied
+                EJFFABLS welcomes original manuscripts across commerce, management, finance and allied
                 interdisciplinary domains, from empirical studies and conceptual reviews to case
                 research and policy analysis.
               </p>
@@ -534,14 +611,14 @@ function Home() {
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
               {[
                 "Food Science",
-                "Fashion Technology",
-                "Biotechnology",
                 "Nutrition",
-                "Health Sciences",
-                "Bioengineering",
-                "Environmental Sustainability",
-                "Interdisciplinary Biology",
-                "Life Sciences",
+                "Fashion Design",
+                "Textile Science",
+                "Bio-Life Studies",
+                "Sustainability",
+                "Consumer Behavior",
+                "Dietetics",
+                "Food Technology",
               ].map((s) => (
                 <div
                   key={s}
@@ -591,7 +668,7 @@ function Home() {
                 <span style={{ color: "var(--gold)" }}>Volume 11, Issue 3</span>
               </h2>
               <p className="mt-3 max-w-xl text-sm md:text-[15px] text-white/80">
-                Original, unpublished research in food, fashion and allied bio-life disciplines is
+                Original, unpublished research in food science, fashion and allied bio-life sciences is
                 invited. Fast-track peer review, DOI on acceptance, and open access indexing.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
@@ -699,7 +776,7 @@ function Home() {
       <section className="border-t border-border bg-card">
         <div className="container-page grid gap-6 py-8 md:grid-cols-3">
           <ContactItem icon={Mail} label="EDITORIAL EMAIL" value={JOURNAL.email} />
-          <ContactItem icon={Globe2} label="WEBSITE" value="www.ejffabls.com" />
+          <ContactItem icon={Globe2} label="WEBSITE" value="www.ijarcm.com" />
           <ContactItem icon={MapPin} label="ADDRESS" value="India" />
         </div>
       </section>
