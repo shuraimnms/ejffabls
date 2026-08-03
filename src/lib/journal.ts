@@ -3,7 +3,7 @@
 // Nav structure mirrors the EJFFABLS policy document's site map.
 
 export const JOURNAL = {
-  name: "European Journal of Food, Fashion, and Bio-Life Sciences",
+  name: "European Journal of Food, Fashion and Allied Bio-Life Sciences",
   short: "EJFFABLS",
   tagline: "A Peer-Reviewed, Open Access International Journal for High-Quality Research in Food Science, Fashion Technology, Biotechnology, Nutrition, Life Sciences and Allied Disciplines.",
   issn_online: "2395-6410",
