@@ -6,7 +6,11 @@ export const Route = createFileRoute("/most-cited")({
   head: () => ({
     meta: [
       { title: "Most Cited Papers — EJFFABLS" },
-      { name: "description", content: "EJFFABLS articles with the highest citation counts across Crossref, Google Scholar, and partner databases." },
+      {
+        name: "description",
+        content:
+          "EJFFABLS articles with the highest citation counts across Crossref, Google Scholar, and partner databases.",
+      },
       { property: "og:title", content: "Most Cited Papers — EJFFABLS" },
       { property: "og:description", content: "High-impact EJFFABLS research by citation count." },
     ],

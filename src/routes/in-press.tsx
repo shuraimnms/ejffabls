@@ -6,9 +6,16 @@ export const Route = createFileRoute("/in-press")({
   head: () => ({
     meta: [
       { title: "Articles In Press — EJFFABLS" },
-      { name: "description", content: "Accepted EJFFABLS manuscripts in final production, awaiting issue assignment and DOI registration." },
+      {
+        name: "description",
+        content:
+          "Accepted EJFFABLS manuscripts in final production, awaiting issue assignment and DOI registration.",
+      },
       { property: "og:title", content: "Articles In Press — EJFFABLS" },
-      { property: "og:description", content: "Peer-reviewed manuscripts in final production at EJFFABLS." },
+      {
+        property: "og:description",
+        content: "Peer-reviewed manuscripts in final production at EJFFABLS.",
+      },
     ],
     links: [{ rel: "canonical", href: "/in-press" }],
   }),

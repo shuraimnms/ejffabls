@@ -6,7 +6,11 @@ export const Route = createFileRoute("/most-viewed")({
   head: () => ({
     meta: [
       { title: "Most Viewed Papers — EJFFABLS" },
-      { name: "description", content: "The most-read EJFFABLS articles across all volumes, ranked by verified reader views." },
+      {
+        name: "description",
+        content:
+          "The most-read EJFFABLS articles across all volumes, ranked by verified reader views.",
+      },
       { property: "og:title", content: "Most Viewed Papers — EJFFABLS" },
       { property: "og:description", content: "Top-read research from EJFFABLS." },
     ],
