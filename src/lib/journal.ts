@@ -7,8 +7,8 @@ export const JOURNAL = {
   short: "EJFFABLS",
   tagline:
     "A Peer-Reviewed, Open Access International Journal for High-Quality Research in Food Science, Fashion Technology, Biotechnology, Nutrition, Life Sciences and Allied Disciplines.",
-  issn_online: "2395-6410",
-  issn_print: "2455-0116",
+  issn_online: "3142-9513",
+  issn_print: "",
   license: "Open Access",
   frequency: "Quarterly",
   founded: 2021,
